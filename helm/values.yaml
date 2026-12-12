@@ -3,7 +3,7 @@ app:
   instances: 1
   group: hydrow-dashboard
   fqdn: hydrow.nickknows.net
-  image: docker.io/ncging/hydrow-dashboard:sha-f01e0c6
+  image: docker.io/ncging/hydrow-dashboard:sha-2b545bb
   port: 8000
 redis:
   name: hydrow-web-redis
