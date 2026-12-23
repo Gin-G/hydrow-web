@@ -1,0 +1,16 @@
+# Redis has no password, so only pods in this namespace may reach it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: redis-same-namespace-only
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ .Values.redis.name }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - port: {{ .Values.redis.port }}
+          protocol: TCP
